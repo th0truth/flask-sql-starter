@@ -32,14 +32,19 @@ def create_user():
         return jsonify({"message": "User already exists"}), 409
 
     new_user = UserBase(
-        username=username, email=email, password_hash=Hash.hash(plain_password)
+        username=username, email=email,
+        password_hash=Hash.hash(plain_password)
     )
 
     db.session.add(new_user)
     db.session.commit()
 
     return jsonify(
-        {"id": new_user.id, "username": new_user.username, "email": new_user.email}
+        {
+            "id": new_user.id,
+            "username": new_user.username,
+            "email": new_user.email
+        }
     ), 201
 
 

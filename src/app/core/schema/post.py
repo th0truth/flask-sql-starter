@@ -21,8 +21,12 @@ class PostBase(db.Model):
     timestamp: so.Mapped[datetime] = so.mapped_column(
         index=True, default=lambda: datetime.now(UTC)
     )
-    user_id: so.Mapped[int] = so.mapped_column(sa.ForeignKey("users.id"), index=True)
-    author: so.Mapped["UserBase"] = so.relationship(back_populates="posts")
+    user_id: so.Mapped[int] = so.mapped_column(
+        sa.ForeignKey("users.id"), index=True
+    )
+    author: so.Mapped["UserBase"] = so.relationship(
+        back_populates="posts"
+    )
 
     def __repr__(self):
         return f"<Post {self.title}>"

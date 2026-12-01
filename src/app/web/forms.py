@@ -1,7 +1,13 @@
 import sqlalchemy as sa
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, PasswordField, StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
+from wtforms import (
+    BooleanField, PasswordField,
+    StringField, SubmitField, TextAreaField
+)
+from wtforms.validators import (
+    DataRequired, Email, EqualTo,
+    Length, ValidationError
+)
 
 from app.core.schema import UserBase
 from app.main import db

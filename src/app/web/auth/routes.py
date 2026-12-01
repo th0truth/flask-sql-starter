@@ -25,7 +25,9 @@ def login():
 
     if form.validate_on_submit():
         user = db.session.scalar(
-            db.select(UserBase).where(UserBase.username == form.username.data)
+            db.select(UserBase).where(
+                UserBase.username == form.username.data
+            )
         )
 
         if not user or not Hash.verify(
@@ -44,7 +46,9 @@ def login():
 
         return redirect(next_page)
 
-    return render_template("login.html", title="Sign In", form=form)
+    return render_template(
+        "login.html", title="Sign In", form=form
+    )
 
 
 @bp.route("/register", methods=["GET", "POST"])
@@ -55,7 +59,9 @@ def register():
     form = RegistrationForm()
 
     if form.validate_on_submit():
-        user = UserBase(username=form.username.data, email=form.email.data)
+        user = UserBase(
+            username=form.username.data, email=form.email.data
+        )
         user.set_password(form.password.data)
 
         db.session.add(user)

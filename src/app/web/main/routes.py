@@ -1,7 +1,10 @@
 from datetime import UTC, datetime
 
 import sqlalchemy as sa
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import (
+    Blueprint, flash, redirect,
+    render_template, url_for, request
+)
 from flask_login import current_user, login_required
 
 from app.core.schema import PostBase, UserBase
@@ -28,7 +31,11 @@ def before_request():
 @bp.route("/user/<username>")
 @login_required
 def get_user(username):
-    user = db.first_or_404(sa.select(UserBase).where(UserBase.username == username))
+    user = db.first_or_404(
+        sa.select(UserBase).where(
+            UserBase.username == username
+        )
+    )
 
     posts = db.session.scalars(
         sa.select(PostBase)
@@ -56,4 +63,6 @@ def edit_profile():
         form.username.data = current_user.username
         form.about_me.data = current_user.about_me
 
-    return render_template("edit_profile.html", title="Edit Profile", form=form)
+    return render_template(
+        "edit_profile.html", title="Edit Profile", form=form
+    )
