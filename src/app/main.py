@@ -5,6 +5,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 from .core.config import BASE_DIR, settings
 
+
 db = SQLAlchemy()
 migrate = Migrate()
 login = LoginManager()
@@ -42,3 +43,9 @@ def create_app() -> Flask:
 
 # Create an app instance at module level
 app = create_app()
+
+
+if __name__ == "__main__":
+    app.run(
+        debug=True, port=5000
+    )

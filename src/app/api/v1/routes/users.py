@@ -49,6 +49,19 @@ def create_user():
     ), 201
 
 
+@bp.route("/<int:id>")
+def get_user(id: int):
+    user = db.session.get_one(UserBase, id)
+
+    return jsonify(
+        {
+            "id": user.id,
+            "username": user.username,
+            "email": user.email
+        }
+    ), 200
+
+
 @bp.route("/all", methods=["GET"])
 def get_all_users():
     users = db.session.scalars(db.select(UserBase)).all()
