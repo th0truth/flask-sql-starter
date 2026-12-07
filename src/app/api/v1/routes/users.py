@@ -4,6 +4,7 @@ from app.core.schema import UserBase
 from app.core.security import Hash
 from app.main import db
 
+
 bp = Blueprint("Users", __name__)
 
 
@@ -57,8 +58,7 @@ def get_all_users():
             {
                 "id": u.id,
                 "username": u.username,
-                "email": u.email,
-                "hash_password": u.password_hash,
+                "email": u.email
             }
             for u in users
         ]
