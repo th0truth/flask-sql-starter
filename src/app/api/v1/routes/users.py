@@ -4,6 +4,7 @@ from app.core.schema import UserBase
 from app.core.security import Hash
 from app.main import db
 
+
 bp = Blueprint("Users", __name__)
 
 
@@ -48,6 +49,19 @@ def create_user():
     ), 201
 
 
+@bp.route("/<int:id>")
+def get_user(id: int):
+    user = db.session.get_one(UserBase, id)
+
+    return jsonify(
+        {
+            "id": user.id,
+            "username": user.username,
+            "email": user.email
+        }
+    ), 200
+
+
 @bp.route("/all", methods=["GET"])
 def get_all_users():
     users = db.session.scalars(db.select(UserBase)).all()
@@ -57,8 +71,7 @@ def get_all_users():
             {
                 "id": u.id,
                 "username": u.username,
-                "email": u.email,
-                "hash_password": u.password_hash,
+                "email": u.email
             }
             for u in users
         ]
